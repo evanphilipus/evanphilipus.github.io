@@ -24,41 +24,86 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Schema.org Person -->
+  <!-- Schema.org: ProfilePage + Person (search engines, Google Knowledge Panel, AI answers) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Evan Philipus Yudianto",
-    "alternateName": "Evan Philipus",
-    "jobTitle": "IT Manager (Head of IT)",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "PT Synthesis Karya Pratama (Synthesis Development)"
-    },
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Universitas Buddhi Dharma"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Tangerang",
-      "addressRegion": "Banten",
-      "addressCountry": "ID"
-    },
-    "email": "mailto:evan.philifus@gmail.com",
-    "url": "https://evanphilipus.id/",
-    "image": "https://evanphilipus.id/evan-philipus.jpg",
-    "sameAs": [
-      "https://www.linkedin.com/in/evan-philipus",
-      "https://github.com/evanphilipus",
-      "https://www.instagram.com/evanphilipus/",
-      "https://www.facebook.com/evanphilipus/"
-    ],
-    "knowsAbout": [
-      "IT Strategy", "IT Governance", "ERP Implementation", "IFCA Property ERP",
-      "Microsoft Dynamics AX", "IT Infrastructure", "Information Security",
-      "Disaster Recovery Planning", "IT Project Management", "PHP Laravel", ".NET", "SQL Server"
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://evanphilipus.id/#profilepage",
+        "url": "https://evanphilipus.id/",
+        "name": "Evan Philipus Yudianto · IT Manager (Head of IT)",
+        "inLanguage": "en",
+        "dateModified": "2026-12-11",
+        "isPartOf": { "@id": "https://evanphilipus.id/#website" },
+        "mainEntity": { "@id": "https://evanphilipus.id/#person" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://evanphilipus.id/#website",
+        "url": "https://evanphilipus.id/",
+        "name": "Evan Philipus Yudianto",
+        "publisher": { "@id": "https://evanphilipus.id/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://evanphilipus.id/#person",
+        "name": "Evan Philipus Yudianto",
+        "givenName": "Evan Philipus",
+        "familyName": "Yudianto",
+        "alternateName": ["Evan Philipus", "Evan Yudianto"],
+        "description": "IT Manager (Head of IT) at Synthesis Development with 10+ years in IT across property, healthcare and aviation. Leads IT strategy and budget, ERP and business applications, infrastructure, information security and the IT team, reporting to the COO and CEO.",
+        "jobTitle": "IT Manager (Head of IT)",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Synthesis Development",
+          "legalName": "PT Synthesis Karya Pratama"
+        },
+        "hasOccupation": {
+          "@type": "Occupation",
+          "name": "IT Manager (Head of IT)",
+          "occupationLocation": { "@type": "Country", "name": "Indonesia" },
+          "skills": "IT strategy and roadmap, IT budgeting (CAPEX/OPEX), ERP implementation, IT infrastructure, information security, DRP/BCP, vendor management, IT team leadership"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universitas Buddhi Dharma",
+          "address": { "@type": "PostalAddress", "addressLocality": "Tangerang", "addressCountry": "ID" }
+        },
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Bachelor's Degree (S1) in Information Systems",
+          "credentialCategory": "degree",
+          "recognizedBy": { "@type": "CollegeOrUniversity", "name": "Universitas Buddhi Dharma" }
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tangerang",
+          "addressRegion": "Banten",
+          "addressCountry": "ID"
+        },
+        "email": "mailto:evan.philifus@gmail.com",
+        "url": "https://evanphilipus.id/",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://evanphilipus.id/evan-philipus.jpg",
+          "caption": "Evan Philipus Yudianto"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/evan-philipus",
+          "https://github.com/evanphilipus",
+          "https://www.instagram.com/evanphilipus/",
+          "https://www.facebook.com/evanphilipus/"
+        ],
+        "knowsAbout": [
+          "IT Strategy", "Digital Transformation", "IT Governance", "IT Budgeting",
+          "ERP Implementation", "IFCA Property ERP", "Microsoft Dynamics AX",
+          "IT Infrastructure", "Information Security", "Disaster Recovery Planning",
+          "Business Continuity Planning", "Vendor Management", "IT Project Management",
+          "PHP Laravel", ".NET", "Flutter", "SQL Server", "MySQL", "PostgreSQL", "Mikrotik", "Nginx"
+        ]
+      }
     ]
   }
   </script>
