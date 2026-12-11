@@ -119,6 +119,8 @@
       color-scheme:dark;
     }
     *,*::before,*::after{box-sizing:border-box;}
+    /* Image protection: no drag, no long-press save */
+    img{-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none;}
     html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%;}
     body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;-webkit-tap-highlight-color:transparent;}
     img{max-width:100%;display:block;}
@@ -326,6 +328,11 @@
     .contact-list .val{font-size:.98rem;word-break:break-word;}
     .contact-list .go{margin-left:auto;font-size:.8rem;color:#a9c1de;transition:transform .2s;}
     .contact-list a:hover .go{transform:translateX(3px);}
+    .contact-list .has-copy{position:relative;}
+    .contact-list .has-copy a{padding-right:6.5rem;}
+    .copy-btn{position:absolute;right:.75rem;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:.4rem;min-height:36px;padding:.4rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:.8rem;font-weight:500;cursor:pointer;transition:background .15s;}
+    .copy-btn:hover{background:rgba(255,255,255,.2);}
+    .copy-btn.done{background:#2f7d4f;border-color:#2f7d4f;}
 
     /* Footer */
     footer{padding:28px 0;font-size:.85rem;color:var(--muted);}
@@ -445,6 +452,12 @@
       .contact{padding:68px 0;}
       .contact .btn{width:100%;}
       .contact-list a:hover{transform:none;}
+      .contact-list a{padding:.9rem;gap:.8rem;}
+      .contact-list .has-copy a{padding-right:3.6rem;}
+      .contact-list .val{font-size:.94rem;word-break:normal;}
+      .copy-btn{right:.6rem;width:40px;height:40px;padding:0;justify-content:center;}
+      .copy-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+      .copy-btn.done i::before{content:"\f00c";}
 
       .foot{flex-direction:column-reverse;text-align:center;}
       .to-top{display:none;}
@@ -466,7 +479,7 @@
     @media print{
       :root,[data-theme="dark"]{--bg:#fff;--bg-2:#fff;--surface:#fff;--ink:#000;--ink-2:#222;--muted:#555;--line:#ddd;--accent:#1e3a5f;}
       body{font-size:11pt;padding:0;}
-      .site-header,.hero-actions,.portrait,.status,.social,.contact .go,.contact .btn,.skip,.action-bar,.to-top,.more,.swipe-hint,.hero-bg,.scrim{display:none!important;}
+      .site-header,.hero-actions,.portrait,.status,.social,.contact .go,.contact .btn,.copy-btn,.skip,.action-bar,.to-top,.more,.swipe-hint,.hero-bg,.scrim{display:none!important;}
       .js .job ul.collapsed li.extra{display:list-item;}
       .section,.hero,.contact{padding:16pt 0;}
       .sec-grid,.hero-grid,.contact-grid{grid-template-columns:1fr;gap:10pt;}
@@ -876,10 +889,11 @@
         <a class="btn" href="mailto:evan.philifus@gmail.com"><i class="fa fa-envelope"></i> Send an email</a>
       </div>
       <ul class="contact-list reveal d1">
-        <li><a href="mailto:evan.philifus@gmail.com">
+        <li class="has-copy"><a href="mailto:evan.philifus@gmail.com">
           <span class="lead"><i class="fa fa-envelope"></i></span>
           <span><span class="lbl">Email</span><span class="val">evan.philifus@gmail.com</span></span>
-          <i class="fa fa-arrow-right go"></i></a></li>
+          </a>
+          <button type="button" class="copy-btn" data-copy="evan.philifus@gmail.com" aria-label="Copy email address"><i class="fa fa-copy"></i><span>Copy</span></button></li>
         <li><a href="https://linkedin.com/in/evan-philipus" target="_blank" rel="noopener">
           <span class="lead"><i class="fab fa-linkedin-in"></i></span>
           <span><span class="lbl">LinkedIn</span><span class="val">linkedin.com/in/evan-philipus</span></span>
@@ -926,6 +940,37 @@
   root.classList.add('js');
   document.getElementById('year').textContent = new Date().getFullYear();
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Protection: block right-click, image drag and source/save shortcuts.
+     Text can still be selected and copied (Ctrl+C), e.g. the email address. */
+  function block(e){ e.preventDefault(); return false; }
+  ['contextmenu','dragstart'].forEach(function(ev){ document.addEventListener(ev, block); });
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    if (e.key === 'F12') return block(e);
+    if (mod && ['u','s','p'].indexOf(k) > -1) return block(e);
+    if (mod && e.shiftKey && ['i','j','c'].indexOf(k) > -1) return block(e);
+  });
+
+  /* Copy-to-clipboard buttons */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy'), label = btn.querySelector('span');
+      function done(){
+        btn.classList.add('done'); label.textContent = 'Copied';
+        setTimeout(function(){ btn.classList.remove('done'); label.textContent = 'Copy'; }, 1800);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e){}
+        ta.remove();
+      }
+    });
+  });
 
   /* Theme toggle */
   document.getElementById('themeBtn').addEventListener('click', function(){
